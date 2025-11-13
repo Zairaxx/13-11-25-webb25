@@ -1,15 +1,28 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
-import ATM from './components/ATM'
+import Post from './components/Post'
 
 function App() {
-  const [show,setShow] = useState(false)
+
+  const [posts, setPosts] = useState([]);
+
+  useEffect(() => {
+    const getPosts = async () => {
+      let response = await fetch("https://jsonplaceholder.typicode.com/posts")
+      let json = await response.json();
+      setPosts(json);
+    }
+
+
+    getPosts();
+
+  },[])
+  
 
   return (
     <>
-      <h1>Bankomat-applikation</h1>
-      {show && <ATM/>}
-      <button onClick={() => {setShow(!show)}}>{show ? "Close" : "Start"}</button>
+      <h1>Blog posts - WEBB25</h1>
+      {posts.map(post => <Post key={post.id} data={post}/>)}
     </>
   )
 }
